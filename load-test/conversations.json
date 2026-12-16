@@ -1,0 +1,42 @@
+{
+  "general_knowledge": [
+    ["How do vaccines train the immune system?", "Why do some vaccines need a booster while others don't?", "How is an mRNA vaccine different from the type you described first?", "Summarise everything we discussed in three sentences for a teenager."],
+    ["What were the main causes of the fall of the Western Roman Empire?", "Which of those causes do historians debate the most?", "Why did the Eastern half survive so much longer?", "Are there any lessons from this that apply to modern states?"],
+    ["What is the difference between weather and climate?", "How do scientists measure changes in climate over thousands of years?", "How reliable are those methods?", "Give me one simple analogy I can use to explain all this to a friend."]
+  ],
+  "coding": [
+    ["Write a Python function that checks whether a string is a palindrome.", "Make it ignore spaces, punctuation and upper or lower case.", "Now write pytest tests for it, including edge cases.", "What is the time and memory complexity, and can it be improved?"],
+    ["I want to build a small REST API for a to-do list in Python. Which framework do you recommend and why?", "Show me a minimal working example with that framework.", "Add input validation and proper error responses.", "How would I run this in Docker?"],
+    ["Write a SQL query that returns the total order amount per customer. Tables: customers(id, name, country), orders(id, customer_id, amount, created_at).", "Change it to include customers who have no orders.", "Now only keep the top 3 customers in each country.", "Which indexes would make this faster, and why?"]
+  ],
+  "math_reasoning": [
+    ["I invest 1,000 euros at 5% interest per year, compounded yearly. How much do I have after 10 years?", "What if I also add 100 euros at the end of every year?", "How long would the first plan, without the yearly additions, take to double my money?", "Compare the two plans in a small table after 5, 10 and 20 years."],
+    ["What is the probability of getting at least one six when rolling a fair die four times?", "How many rolls do I need for that probability to exceed 90%?", "What changes if I need at least two sixes in four rolls?", "Explain the general formula behind these answers."],
+    ["A train leaves at 9:00 at 80 km/h. A second train leaves the same station at 10:30 at 120 km/h in the same direction. When does the second catch up?", "How far from the station are they at that moment?", "What if the second train left at 10:00 instead?", "Write a general formula for the catch-up time and check it against both cases."]
+  ],
+  "writing": [
+    ["Write a short story opening about a lighthouse keeper who receives an unexpected letter.", "Continue the story: reveal who sent the letter.", "Rewrite the last part with more suspense.", "Suggest five titles for this story and tell me which one you prefer."],
+    ["Write an email to my landlord asking for a broken heater to be repaired.", "Make it shorter and firmer. I have already asked twice.", "The landlord replied that it will take three weeks. Write my answer.", "Give me a one-line text message version of that answer."],
+    ["Write a product description for a reusable water bottle aimed at hikers.", "Adapt it for office workers instead.", "Write three short social media posts based on that version.", "Which of the three would work best, and why?"]
+  ],
+  "summarization": [
+    ["Summarise this text in two sentences: Remote work grew quickly after 2020. Many companies found that productivity stayed stable, while office costs fell. However, managers reported that new employees took longer to learn the job, and teams had fewer informal conversations. Several firms now ask staff to come in two or three days a week.", "What are the main advantages and drawbacks mentioned in the text?", "Suggest three ways to help new employees in a hybrid company.", "Turn all of this into a short message to my team."],
+    ["Summarise this meeting: Maria said the launch is delayed by one week because the payment tests failed. Tom will fix the currency rounding issue by Thursday. Priya asked for new screenshots for the website. Maria will tell the partners about the new date. The next meeting is on Friday.", "List the action items with the person responsible.", "What important information is missing from these notes?", "Draft the email Maria should send to the partners."],
+    ["Explain this in simple words: Inflation is a general rise in prices over time, which reduces the purchasing power of money. Central banks often respond by raising interest rates.", "Why do higher interest rates slow inflation down?", "Who benefits from inflation and who loses?", "Write three quiz questions with answers about what we discussed."]
+  ],
+  "translation": [
+    ["Translate into French: 'The meeting has been moved to next Monday at 3 pm. Please confirm that you can attend.'", "Make it less formal, for a colleague I know well.", "Explain the grammar differences between the two versions.", "Now translate the informal version into Spanish."],
+    ["How do I ask for the nearest pharmacy in Spanish?", "What answers might I hear, and what do they mean?", "Write a short dialogue between a tourist and a local using these phrases.", "Give me a list of the ten most useful words from this dialogue with translations."],
+    ["What does the French idiom 'Il pleut des cordes' mean?", "Is there an equivalent in English, German and Spanish?", "Where does the English one come from?", "Give me three other French weather idioms with examples."]
+  ],
+  "data_extraction": [
+    ["Extract the name, date and amount as JSON from: 'Invoice for Laura Bennett, issued on 14 March 2025, total due 1,250.00 euros.'", "Add a due date 30 days after the issue date.", "Write a JSON Schema that validates this structure.", "Write Python code that checks the JSON against the schema."],
+    ["Turn this into a Markdown table: 'We sold 12 chairs at 45 euros, 3 tables at 180 euros and 20 lamps at 25 euros.'", "Add a column with the revenue for each product and a total row.", "Which product brings in the most money, and what share of the total is it?", "Convert the table to CSV."],
+    ["Classify each review as positive, negative or neutral: 1. 'Arrived quickly and works perfectly.' 2. 'Stopped working after two days.' 3. 'It is a lamp.'", "Explain how you decided for each one.", "Write a polite reply to the negative review.", "Suggest a set of categories to classify the topics of future reviews."]
+  ],
+  "long_form": [
+    ["I want to run my first 10 km race in 12 weeks. I can run 3 km today. Make me a training plan.", "I can only train three days a week. Adapt the plan.", "What should I eat and drink before and during the race?", "I missed two weeks because of a cold. How should I adjust?"],
+    ["Plan a seven-day first trip to Japan.", "I'm travelling with two young children. What would you change?", "Estimate a budget for this version of the trip.", "Make a packing and preparation checklist."],
+    ["Explain how a transformer language model works to a software engineer.", "Go deeper into the attention mechanism, with a small numeric example.", "What is the KV cache and why does it matter for serving these models?", "How does batching several users together affect speed for each of them?"]
+  ]
+}

@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Qwen chat</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div><h1>Qwen chat</h1><p id="model">Connecting…</p></div>
+  <label title="The model reasons before answering: slower, but better on hard questions"><input type="checkbox" id="thinking"> Thinking</label>
+  <button id="new" type="button">New chat</button>
+</header>
+<main id="scroll"><div id="messages"></div><p id="empty">Ask anything to start.</p></main>
+<form id="form">
+  <textarea id="input" rows="1" placeholder="Message Qwen" aria-label="Message" autofocus></textarea>
+  <button id="send" type="submit">Send</button>
+</form>
+<script src="vendor/marked.umd.js"></script>
+<script src="vendor/purify.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

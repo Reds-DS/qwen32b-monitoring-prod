@@ -1,0 +1,58 @@
+{
+  "general_knowledge": [
+    "Why is the sky blue during the day but red at sunset?",
+    "What caused the fall of the Western Roman Empire? Give the three main factors.",
+    "How do vaccines train the immune system?",
+    "What is the difference between weather and climate?",
+    "Explain how a bill becomes a law in the United States."
+  ],
+  "coding": [
+    "Write a Python function that returns the longest palindromic substring of a string. Include type hints.",
+    "Find the bug in this code and fix it:\n\ndef average(numbers):\n    total = 0\n    for n in numbers:\n        total += n\n    return total / len(numbers)\n\nprint(average([]))",
+    "Write a SQL query that returns the top 3 customers by total order amount for each country. Tables: customers(id, name, country), orders(id, customer_id, amount).",
+    "Explain the difference between a process and a thread, with a short Python example of each.",
+    "Write a JavaScript debounce function and explain when to use it."
+  ],
+  "math_reasoning": [
+    "A train leaves at 9:00 at 80 km/h. A second train leaves the same station at 10:30 at 120 km/h in the same direction. At what time does the second train catch up?",
+    "If 5 machines make 5 parts in 5 minutes, how long do 100 machines take to make 100 parts? Explain.",
+    "Three friends split a bill of 84 euros. Anna pays twice as much as Ben, and Ben pays 4 euros more than Carl. How much does each pay?",
+    "What is the probability of getting at least one six when rolling a fair die four times?",
+    "Alice is older than Bob. Carol is younger than Bob. Dave is older than Alice. Who is the second oldest?"
+  ],
+  "writing": [
+    "Write a polite email to a landlord asking for a broken heater to be repaired this week.",
+    "Write a short story of about 150 words about a lighthouse keeper who receives an unexpected letter.",
+    "Write a product description for a reusable water bottle aimed at hikers.",
+    "Write a haiku about a city waking up.",
+    "Rewrite this sentence in a friendlier tone: 'Your request was denied because the form was incomplete.'"
+  ],
+  "summarization": [
+    "Summarise this text in two sentences:\n\nRemote work grew quickly after 2020. Many companies found that productivity stayed stable, while office costs fell. However, managers reported that new employees took longer to learn the job, and teams had fewer informal conversations. Several firms now ask staff to come in two or three days a week, hoping to keep the savings while rebuilding contact between colleagues.",
+    "Summarise this text as three bullet points:\n\nHoneybees communicate the location of food with a movement called the waggle dance. The angle of the dance shows the direction relative to the sun, and its duration shows the distance. Other bees follow the dancer closely in the dark hive and then fly out to find the flowers. Scientists have used cameras to decode these dances and map where bees feed across a landscape.",
+    "Give this text a title of at most eight words:\n\nThe city council voted on Tuesday to turn an abandoned railway line into a seven-kilometre path for walkers and cyclists. Work will start in spring and should last eighteen months. Residents asked for more lighting, which was added to the final plan.",
+    "Summarise this meeting in one paragraph and list the action items:\n\nMaria said the launch is delayed by one week because the payment tests failed. Tom will fix the currency rounding issue by Thursday. Priya asked for new screenshots for the website. Maria will tell the partners about the new date. The next meeting is on Friday.",
+    "Explain this paragraph to a ten-year-old:\n\nInflation is a general rise in prices over time, which reduces the purchasing power of money. Central banks often respond by raising interest rates, making borrowing more expensive and slowing down spending."
+  ],
+  "translation": [
+    "Translate into French: 'The meeting has been moved to next Monday at 3 pm. Please confirm that you can attend.'",
+    "Translate into Spanish: 'Could you tell me where the nearest pharmacy is?' Then explain the grammar briefly.",
+    "Translate into German: 'We are sorry for the delay. Your order will arrive within two working days.'",
+    "Translate into English and explain the idiom: 'Il pleut des cordes.'",
+    "Translate into Italian, in a formal register: 'Thank you for your interest in our company. We will contact you soon.'"
+  ],
+  "data_extraction": [
+    "Extract the name, date and amount as JSON. Text: 'Invoice for Laura Bennett, issued on 14 March 2025, total due 1,250.00 euros.'",
+    "Classify the sentiment of each review as positive, negative or neutral, as JSON.\n1. 'Arrived quickly and works perfectly.'\n2. 'Stopped working after two days.'\n3. 'It is a lamp.'",
+    "List every person, city and company in this text as JSON: 'Omar Haddad left Northwind Traders in Lyon to join Contoso in Madrid, where he will work with Elena Ruiz.'",
+    "Turn this into a Markdown table with the columns product, quantity and price: 'We sold 12 chairs at 45 euros, 3 tables at 180 euros and 20 lamps at 25 euros.'",
+    "Extract all the dates from this text in ISO format: 'The project started on January 5th, 2025, was paused on 20 February 2025 and finished on 2025/06/30.'"
+  ],
+  "long_form": [
+    "Write a detailed beginner's guide to starting a vegetable garden, with a section for each season.",
+    "Compare renewable energy sources (solar, wind, hydro, geothermal): how they work, advantages, drawbacks and best uses.",
+    "Write a detailed seven-day travel itinerary for a first visit to Japan, with a theme for each day.",
+    "Explain how a transformer language model works, from tokenisation to generating text, for a software engineer.",
+    "Design a 12-week training plan for someone who wants to run their first 10 km race, and explain the reasoning."
+  ]
+}

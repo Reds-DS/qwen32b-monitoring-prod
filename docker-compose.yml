@@ -1,0 +1,72 @@
+name: qwen-monitoring
+
+services:
+  prometheus:
+    image: prom/prometheus:v3.17.0
+    entrypoint: ["sh", "/etc/prometheus/entrypoint.sh"]
+    environment:
+      VLLM_URL: ${VLLM_URL:-}
+    volumes:
+      - ./prometheus:/etc/prometheus:ro
+      - prometheus-data:/prometheus
+    ports: ["127.0.0.1:9090:9090"]
+    restart: unless-stopped
+
+  pod-exporter:
+    build: ./pod-exporter
+    environment:
+      SSH_HOST: ${SSH_HOST:-}
+      SSH_PORT: ${SSH_PORT:-22}
+      SSH_USER: ${SSH_USER:-root}
+      VLLM_PORT: ${VLLM_PORT:-8000}
+    volumes:
+      - ${SSH_KEY_PATH:-~/.ssh/id_ed25519}:/run/ssh_key:ro
+    restart: unless-stopped
+
+  grafana:
+    image: grafana/grafana:13.4.0
+    environment:
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_PASSWORD:?set GRAFANA_PASSWORD in .env}
+      GF_DASHBOARDS_DEFAULT_HOME_DASHBOARD_PATH: /etc/grafana/dashboards/qwen-vllm.json
+      GF_ANALYTICS_REPORTING_ENABLED: "false"
+    volumes:
+      - ./grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./grafana/dashboards:/etc/grafana/dashboards:ro
+      - grafana-data:/var/lib/grafana
+    ports: ["127.0.0.1:3000:3000"]
+    depends_on: [prometheus]
+    restart: unless-stopped
+
+  chat:
+    image: nginx:1.31.11-alpine
+    environment:
+      VLLM_URL: ${VLLM_URL:-}
+      VLLM_API_KEY: ${VLLM_API_KEY:-}
+    volumes:
+      - ./chat/html:/usr/share/nginx/html:ro
+      - ./chat/default.conf.template:/etc/nginx/templates/default.conf.template:ro
+      - ./chat/10-vllm-url.envsh:/docker-entrypoint.d/10-vllm-url.envsh:ro
+    ports: ["127.0.0.1:8080:80"]
+    restart: unless-stopped
+
+  # Only starts on request: docker compose --profile load-test up -d locust
+  locust:
+    image: locustio/locust:2.48.0
+    profiles: [load-test]
+    environment:
+      LOCUST_LOCUSTFILE: /load-test/conversations.py
+      PYTHONDONTWRITEBYTECODE: "1"
+      LOCUST_HOST: ${VLLM_URL:-}
+      LOCUST_USERS: "5"
+      LOCUST_SPAWN_RATE: "1"
+      LOCUST_RUN_TIME: 10m
+      VLLM_API_KEY: ${VLLM_API_KEY:-}
+      MAX_TOKENS: ${MAX_TOKENS:-512}
+      ENABLE_THINKING: ${ENABLE_THINKING:-false}
+    volumes:
+      - ./load-test:/load-test:ro
+    ports: ["127.0.0.1:8089:8089"]
+
+volumes:
+  prometheus-data:
+  grafana-data:

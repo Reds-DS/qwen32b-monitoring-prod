@@ -1,0 +1,2 @@
+# Sourced by the nginx image at startup: drop a trailing slash from VLLM_URL.
+export VLLM_BASE="${VLLM_URL%/}"
