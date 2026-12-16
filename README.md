@@ -1,4 +1,30 @@
-# Qwen on RunPod: monitoring
+# Qwen3-32B on RunPod: latency under load
+
+This project measures the latency of Qwen3-32B in 16-bit precision (BF16, the
+half-precision format its weights are published in) on one A100 GPU with 80 GB of
+VRAM. Locust simulates real users who send multiple requests at the same time, vLLM
+serves the model, and Prometheus and Grafana record the results.
+
+## Conclusion
+
+The setup handles **100 to 150 users**, with 1 user joining per second over a
+5-minute test, while keeping acceptable performance on:
+
+- **TTFT:** time to first token
+- **E2E latency:** time to receive the full answer
+- **Throughput:** tokens generated per second
+
+To run this test (use `-u 100` for the lower end):
+
+    docker compose run --rm locust --headless --only-summary -u 150 -r 1 -t 5m
+
+## Next steps
+
+Use a quantized Qwen model to improve latency without compromising accuracy on a
+specified task. Accuracy will be benchmarked with
+[lm-eval](https://github.com/EleutherAI/lm-evaluation-harness).
+
+## Setup
 
 vLLM `/metrics` and `nvidia-smi`, both over one SSH connection -> Prometheus -> Grafana.
 Nothing is installed on the pod.
